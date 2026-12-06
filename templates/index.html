@@ -1,36 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Chasseur de la Forêt</title>
-  <style>
-    body { margin: 0; background: #102418; color: #fff; font-family: sans-serif; text-align: center; }
-    main { max-width: 420px; margin: auto; padding: 16px; }
-    h1 { color: #f5c542; }
-    img { width: 72px; height: 72px; object-fit: contain; }
-    nav a, button { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 14px;
-      border: 0; border-radius: 10px; background: #2e7d32; color: #fff; font-size: 18px; text-decoration: none; }
-    button { background: #b23b2e; }
-  </style>
-</head>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Le Chasseur de la Forêt</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#102418;font-family:sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;top:0;left:0;right:0;padding:8px;background:rgba(0,0,0,.55);text-align:center;font-size:15px}
+#message{display:block;min-height:18px;font-size:13px;color:#f5c542}
+#menu{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.55)}
+#menu a{flex:1;padding:12px 4px;border-radius:10px;background:#2e7d32;color:#fff;text-decoration:none;font-size:14px;text-align:center}
+</style></head>
 <body>
-  <main>
-    <h1>Le Chasseur de la Forêt</h1>
-    <div>
-      <img id="img1" src="../images/image1.png" alt="Héros">
-      <img id="img2" src="../images/image2.png" alt="Cabane">
-      <img id="img3" src="../images/image3.png" alt="Démon">
-    </div>
-    <p>Survis, chasse les démons et sauve les gens.</p>
-    <button id="jouer" type="button">Jouer</button>
-    <nav>
-      <a href="dashboard.html">Tableau de bord</a>
-      <a href="amelioration.html">Améliorations</a>
-      <a href="acheter.html">Boutique</a>
-    </nav>
-    <p id="message"></p>
-  </main>
-  <script src="../js/script.js"></script>
-</body>
-</html>
+<canvas id="jeu"></canvas>
+<div id="hud"><span id="stats"></span><span id="message">Touche pour marcher. Touche un monstre proche pour frapper.</span></div>
+<div id="menu"><a href="dashboard.html">🏠 Tableau</a><a href="amelioration.html">⚔ Améliorer</a><a href="acheter.html">🛒 Boutique</a></div>
+<script src="../js/script.js"></script>
+</body></html>
