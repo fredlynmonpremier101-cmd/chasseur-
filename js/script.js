@@ -7,7 +7,8 @@ const $=id=>document.getElementById(id);
 const save=()=>{try{localStorage.setItem('chasseur',JSON.stringify(s))}catch(e){}};
 const msg=t=>{if($('message'))$('message').textContent=t};
 function stats(){if($('stats'))$('stats').textContent=`❤ ${Math.ceil(s.sante)}/${s.max}  💰 ${s.pieces}  ⚔ ${s.force}  🏠 ${s.maisons}  🧍 ${s.sauves}  🍖 ${s.viande}`}
-document.querySelectorAll('img[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+const charge=(n,fin)=>{const i=new Image();let essai=0;i.onerror=()=>{if(essai++==0&&IMG[n])i.src=IMG[n]};if(fin)i.onload=fin;i.src='../images/image'+n+'.png';return i};
+document.querySelectorAll('img[data-i]').forEach(e=>{e.onerror=()=>{e.onerror=null;e.src=IMG[e.dataset.i]};e.src='../images/image'+e.dataset.i+'.png'});
 function achat(id,prix,effet){const b=$(id);if(!b)return;b.onclick=()=>{
   if(s.pieces<prix){msg('Pas assez de pièces.');return}
   s.pieces-=prix;effet();save();stats();msg('Réussi !')}}
@@ -21,7 +22,7 @@ stats();
 const c=$('jeu');
 if(c){
   const g=c.getContext('2d'),W=1600,H=1600,im={};
-  let loaded=0;for(const k in IMG){const i=new Image();i.onload=()=>loaded++;i.src=IMG[k];im[k]=i}
+  for(let n=1;n<=10;n++)im[n]=charge(n);
   const resize=()=>{c.width=innerWidth;c.height=innerHeight};resize();addEventListener('resize',resize);
   const sol=document.createElement('canvas');sol.width=W;sol.height=H;const sg=sol.getContext('2d');
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -29,6 +30,7 @@ if(c){
   for(let i=0;i<5000;i++){sg.fillStyle=rnd()<.5?'#3a7d3f':'#265a2c';sg.fillRect(rnd()*W,rnd()*H,3+rnd()*5,2+rnd()*3)}
   for(let i=0;i<14;i++){sg.fillStyle='rgba(20,60,25,.25)';sg.beginPath();sg.ellipse(rnd()*W,rnd()*H,60+rnd()*90,40+rnd()*60,0,0,7);sg.fill()}
   sg.fillStyle='#9b7b4a';sg.beginPath();sg.ellipse(800,830,150,110,0,0,7);sg.fill();
+  charge(11,function(){const k=Math.max(W/this.naturalWidth,H/this.naturalHeight),w=this.naturalWidth*k,h2=this.naturalHeight*k;sg.drawImage(this,(W-w)/2,(H-h2)/2,w,h2);arbres.length=0});
   const arbres=[];for(let i=0;i<90;i++){const x=rnd()*W,y=rnd()*H;if(Math.hypot(x-800,y-800)>190)arbres.push({x,y})}
   arbres.sort((a,b)=>a.y-b.y);
   const h={x:800,y:900},but={x:800,y:900};let ennemis=[],t=0,cam={x:0,y:0};
@@ -40,7 +42,7 @@ if(c){
     if(m){m.vie-=s.force;if(m.vie<=0){ennemis.splice(ennemis.indexOf(m),1);if(m.type==5){s.viande++;msg('+1 viande 🍖')}else{s.pieces+=m.type==6?15:10;msg('+pièces 💰')}save()}}
     else{but.x=Math.max(10,Math.min(W-10,x));but.y=Math.max(10,Math.min(H-10,y))}};
   const va=(o,b,v)=>{const d=Math.hypot(b.x-o.x,b.y-o.y);if(d>v){o.x+=(b.x-o.x)/d*v;o.y+=(b.y-o.y)/d*v}};
-  const pose=(n,x,y,w)=>g.drawImage(im[n],x-w/2-cam.x,y-w+10-cam.y,w,w);
+  const pose=(n,x,y,w)=>{const i=im[n];if(!i.complete||!i.naturalWidth)return;const hh=w*i.naturalHeight/i.naturalWidth;g.drawImage(i,x-w/2-cam.x,y-hh+10-cam.y,w,hh)};
   setInterval(()=>{
     va(h,but,3.2);t++;
     if(t%110==0&&ennemis.length<7)ennemis.push(spawn());
