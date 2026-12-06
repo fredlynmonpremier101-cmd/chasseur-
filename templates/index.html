@@ -1,18 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Le Chasseur de la Forêt</title>
-<style>
-html,body{margin:0;height:100%;overflow:hidden;background:#102418;font-family:sans-serif;color:#fff}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-#hud{position:fixed;top:0;left:0;right:0;padding:8px;background:rgba(0,0,0,.55);text-align:center;font-size:15px}
-#message{display:block;min-height:18px;font-size:13px;color:#f5c542}
-#menu{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.55)}
-#menu a{flex:1;padding:12px 4px;border-radius:10px;background:#2e7d32;color:#fff;text-decoration:none;font-size:14px;text-align:center}
-</style></head>
-<body>
-<canvas id="jeu"></canvas>
-<div id="hud"><span id="stats"></span><span id="message">Touche pour marcher. Touche un monstre proche pour frapper.</span></div>
-<div id="menu"><a href="dashboard.html">🏠 Tableau</a><a href="amelioration.html">⚔ Améliorer</a><a href="acheter.html">🛒 Boutique</a></div>
-<script src="../js/script.js"></script>
-<script>if(typeof IMG==="undefined")document.getElementById("message").textContent="ERREUR : js/script.js introuvable (dossier js à côté de templates)"</script>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=templates/index.html">
+<title>Le Chasseur de la Forêt</title></head>
+<body style="background:#102418;color:#fff;font-family:sans-serif;text-align:center">
+<p><a style="color:#f5c542" href="templates/index.html">Ouvrir le jeu</a></p>
+<script>location.replace("templates/index.html")</script>
 </body></html>
