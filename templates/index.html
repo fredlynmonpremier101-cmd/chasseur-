@@ -34,10 +34,79 @@
 
     #play:active { transform: scale(.96); }
     #play.hidden { display: none; }
+
+    /* Joueur (point de test, à remplacer par ton personnage) */
+    #joueur {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      border-radius: 50%;
+      background: #f5c542;
+      border: 3px solid #fff;
+      display: none;
+    }
+
+    /* Bouton rond de direction */
+    #pad {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      width: 180px;
+      height: 180px;
+      margin-left: -90px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .45);
+      border: 2px solid rgba(255, 255, 255, .6);
+      display: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #pad button {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border: 0;
+      background: transparent;
+      touch-action: none;
+    }
+
+    #pad button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 11px solid transparent;
+      transform: translate(-50%, -50%);
+    }
+
+    #pad button.on::after { filter: brightness(.5); }
+
+    #pad [data-dir="avant"]   { top: 4px;    left: 58px; }
+    #pad [data-dir="arriere"] { bottom: 4px; left: 58px; }
+    #pad [data-dir="gauche"]  { left: 4px;   top: 58px; }
+    #pad [data-dir="droite"]  { right: 4px;  top: 58px; }
+
+    #pad [data-dir="avant"]::after   { border-bottom: 18px solid #fff; border-top: 0; }
+    #pad [data-dir="arriere"]::after { border-top: 18px solid #fff; border-bottom: 0; }
+    #pad [data-dir="gauche"]::after  { border-right: 18px solid #fff; border-left: 0; }
+    #pad [data-dir="droite"]::after  { border-left: 18px solid #fff; border-right: 0; }
   </style>
 </head>
 <body>
   <button id="play" type="button">PLAY</button>
+
+  <div id="joueur"></div>
+
+  <div id="pad">
+    <button type="button" data-dir="avant" aria-label="Avant"></button>
+    <button type="button" data-dir="arriere" aria-label="Arrière"></button>
+    <button type="button" data-dir="gauche" aria-label="Gauche"></button>
+    <button type="button" data-dir="droite" aria-label="Droite"></button>
+  </div>
+
   <script src="../js/script.js"></script>
 </body>
 </html>
